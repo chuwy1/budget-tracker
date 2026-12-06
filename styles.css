@@ -1,0 +1,204 @@
+/* ===== 0. Colors (change these to re-theme the whole app!) ===== */
+:root {
+    --bg: #fff4d6;        /* page background (cream) */
+    --ink: #1a1a1a;       /* borders, text, shadows */
+    --yellow: #ffd23f;    /* money section */
+    --pink: #ff8fab;      /* add card section */
+    --green: #7bd389;     /* main buttons */
+    --card: #ffffff;      /* cards */
+}
+ 
+/* ===== 1. Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+ 
+/* ===== 2. Page ===== */
+body {
+    font-family: "Shantell Sans", sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    padding: 20px;            /* full width: no max-width anymore */
+}
+ 
+/* Title font for card names and Money Left */
+.card h2,
+#money-left {
+    font-family: "Bungee", sans-serif;
+}
+ 
+/* ===== 3. Top sections (sticker boxes) ===== */
+#money-section,
+#add-card-section {
+    display: flex;            /* one row */
+    flex-wrap: wrap;          /* wrap on small screens */
+    align-items: center;      /* line up through the middle */
+    gap: 10px;                /* space between items */
+    padding: 16px;
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 5px 5px 0 var(--ink);   /* the funky "sticker" shadow */
+}
+ 
+#money-section {
+    background-color: var(--yellow);
+    position: sticky;         /* stays stuck at the top when you scroll */
+    top: 10px;
+    z-index: 10;              /* stays above the cards */
+}
+ 
+#add-card-section {
+    background-color: var(--pink);
+    margin-top: 20px;
+}
+ 
+#money-left {
+    order: -1;                /* moves Money Left to the FRONT (top) */
+    width: 100%;              /* takes the whole row, so Set goes below it */
+    text-align: center;
+    font-size: 2rem;          /* big, like a header */
+}
+ 
+/* Make the budget box and Set button smaller (not the main thing) */
+#money-section input,
+#money-section button {
+    font-size: 0.85rem;
+    padding: 5px 8px;
+}
+ 
+#money-section {
+    justify-content: center;  /* center the small budget box + Set */
+}
+ 
+/* ===== 4. Inputs and buttons (everywhere) ===== */
+input {
+    min-width: 0;             /* lets inputs shrink inside small cards */
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 8px 10px;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    background-color: white;
+}
+ 
+button {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 8px 14px;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    background-color: var(--green);
+    box-shadow: 3px 3px 0 var(--ink);
+    cursor: pointer;          /* hand cursor on hover */
+}
+ 
+button:active {
+    transform: translate(3px, 3px);   /* looks like it gets pressed */
+    box-shadow: none;
+}
+ 
+/* ===== 5. Cards area (4 per row) ===== */
+#cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));   /* 4 equal columns that never stretch the page */
+    align-items: start;       /* cards keep their own height */
+    gap: 14px;
+    margin-top: 24px;
+}
+ 
+/* ===== 6. One card (stacked top to bottom) ===== */
+.card {
+    position: relative;       /* lets the ✏️ ❌ sit in the corner */
+    min-width: 0;             /* card can shrink instead of pushing the page */
+    display: flex;
+    flex-direction: column;   /* parts stack top to bottom */
+    gap: 8px;
+    padding: 12px;
+    font-size: 0.9rem;
+    background-color: var(--card);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 5px 5px 0 var(--ink);
+}
+ 
+.card h2 {
+    font-size: 1rem;
+    padding-right: 64px;      /* room for the ✏️ ❌ buttons */
+    overflow-wrap: anywhere;  /* long titles wrap instead of overflowing */
+}
+ 
+/* The ❌ (1st button) and ✏️ (2nd button) go in the top-right corner */
+.card > button:nth-of-type(1),
+.card > button:nth-of-type(2) {
+    position: absolute;
+    top: 10px;
+    padding: 2px 5px;
+    font-size: 0.75rem;
+    background-color: white;
+}
+ 
+.card > button:nth-of-type(1) {
+    right: 10px;              /* ❌ in the corner */
+}
+ 
+.card > button:nth-of-type(2) {
+    right: 42px;              /* ✏️ next to it */
+}
+ 
+/* ===== 7. Items list ===== */
+.card ul {
+    list-style: none;         /* no bullet dots */
+}
+ 
+.card li {
+    display: flex;
+    justify-content: space-between;   /* text left, ❌ right */
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    overflow-wrap: anywhere;  /* long item names wrap */
+    border-bottom: 2px dashed var(--ink);   /* receipt look */
+}
+ 
+.card li button {
+    padding: 2px 6px;
+    font-size: 0.8rem;
+    background-color: white;
+    box-shadow: none;
+}
+ 
+/* ===== 8. Card total ===== */
+.card p {
+    font-weight: bold;
+    text-align: right;
+    padding-top: 8px;
+    border-top: 3px solid var(--ink);
+}
+ 
+/* ===== 9. Smaller screens ===== */
+@media (max-width: 700px) {
+    #cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));   /* tablets: 2 per row */
+    }
+}
+ 
+@media (max-width: 450px) {
+    #cards {
+        grid-template-columns: 1fr;              /* phones: 1 per row */
+    }
+ 
+    #money-left {
+        font-size: 1.5rem;
+    }
+}
+ 
+/* Smaller inputs and buttons inside cards */
+.card input,
+.card > button {
+    font-size: 0.85rem;
+    padding: 6px 8px;
+}
+ 
